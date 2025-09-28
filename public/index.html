@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Блокчейн предметів</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📦 Блокчейн для предметів</h1>
+            <p>Кожен предмет має свій ланцюг з Genesis-блоком</p>
+        </header>
+
+        <div class="user-controls">
+            <label>Поточний користувач:</label>
+            <input type="text" id="currentUser" value="test2">
+        </div>
+
+        <div class="actions">
+            <button onclick="document.getElementById('itemTransferModal').style.display='block'">📤 Передати предмет</button>
+            <button onclick="app.loadChains()">🔄 Оновити</button>
+        </div>
+
+        <h2>Ланцюги предметів</h2>
+        <div id="blocksList"></div>
+    </div>
+
+    <!-- Модалка -->
+    <!-- Модалка -->
+<div id="itemTransferModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="document.getElementById('itemTransferModal').style.display='none'">×</span>
+        <h3>📤 Передати предмет</h3>
+        <form onsubmit="createItemTransfer(event)">
+            <input type="text" id="itemBarcode" placeholder="Штрихкод" required>
+            <input type="text" id="itemName" placeholder="Назва предмета" required>
+            <input type="text" id="transferFrom" placeholder="Від кого" required>
+            <input type="text" id="transferTo" placeholder="Кому" required>
+            <button type="submit">Створити передачу</button>
+        </form>
+    </div>
+</div>
+
+
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
